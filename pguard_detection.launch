@@ -1,0 +1,20 @@
+<launch>
+  <!-- Paramètres globaux -->
+  <arg name="model_dir"
+       default="/root/catkin_ws/src/pguard_anomaly_detection/models"/>
+
+  <!-- Node 1 : agrégateur de capteurs -->
+  <node name="sensor_aggregator_node"
+        pkg="pguard_anomaly_detection"
+        type="sensor_aggregator_node.py"
+        output="screen"/>
+
+  <!-- Node 2 : détecteur d'anomalies -->
+  <node name="anomaly_detector_node"
+        pkg="pguard_anomaly_detection"
+        type="anomaly_detector_node.py"
+        output="screen">
+    <param name="model_dir" value="$(arg model_dir)"/>
+  </node>
+
+</launch>

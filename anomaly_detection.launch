@@ -1,0 +1,14 @@
+<launch>
+  <node name="sensor_aggregator_node"
+        pkg="pguard_anomaly_detection"
+        type="sensor_aggregator_node.py"
+        output="screen"/>
+
+  <node name="anomaly_detector_node"
+        pkg="pguard_anomaly_detection"
+        type="anomaly_detector_node.py"
+        output="screen">
+    <param name="model_dir"
+           value="$(find pguard_anomaly_detection)/models"/>
+  </node>
+</launch>
